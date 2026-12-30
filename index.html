@@ -201,7 +201,7 @@
       收录真实业务数据集的公开脱敏可视化报告：包括<strong>独立盲测通过 80% 生产门禁的高分标杆（A16685）</strong>、<strong>2026 新一代 SOTA 开源+商业付费 ROI 横评升级版（A16609 v2）</strong>，以及 <strong>2024 旧代零样本诊断留档（A16609 v1）</strong>。
     </p>
     <div class="badges">
-      <span class="badge badge-green">A16685 框检测 F1 85.61% · 通过 80% 生产门禁</span>
+      <span class="badge badge-green">A16685 · 2026 升级版：框 85.61% · 朝向 59.02% / 混合 $0.67 千图</span>
       <span class="badge badge-blue">A16609 v2 · 2026 混合 SOTA 41.39%（纯开源 $0 达 36.34%）</span>
       <span class="badge badge-amber">A16609 v1 旧版留档 6.64% → 30.58%</span>
       <span class="badge badge-gray">全高清离线内嵌 · 0 外链 · 0 凭据 · 0 PII</span>
@@ -209,52 +209,52 @@
   </header>
 
   <main class="cards-grid">
-    <!-- Card 1: A16685 -->
+    <!-- Card 1: A16685 (2026 SOTA Upgraded In-Place) -->
     <article class="case-card pass-card">
       <div>
-        <div class="card-kicker">BENCHMARK PASS · 独立盲测过线标杆</div>
-        <h2 class="card-title">A16685 · 2D 行人检测与 8 朝向动态属性</h2>
+        <div class="card-kicker">2026 SOTA UPGRADED · 独立盲测过线标杆</div>
+        <h2 class="card-title">A16685 · 2D 行人检测与 9 选 1 朝向（2026 新能力重跑版）</h2>
         <p class="card-desc">
-          严格四维隔离 108 张独立盲测图（139 个行人真值），完整呈现零样本基线（DINO + SigLIP）到微调协同最终版（YOLO11m@1280 + ConvNeXt-Small + EffNet-B0）及 R4 斜向增强版的全链路跃升。
+          同一套四维隔离 108 张独立盲测（139 个行人真值）正面对比 2024 旧代基线与 2026 新能力：YOLO26l 零样本检测（+25.4pp 胜旧零样本）、商业前沿 Gemini 3.8 Flash 双视角朝向精判（59.02% 精确 / 88.52% ±45°）及预算感知灰区混合路由 Pareto ROI 方案。
         </p>
         <div class="badges" style="margin:0 0 14px;">
-          <span class="badge badge-green">已通过 80% 框检测门禁</span>
-          <span class="badge badge-gray">1:1 原生封装 231/231</span>
-          <span class="badge badge-gray">私有仓 v1.0.0 归档</span>
+          <span class="badge badge-green">框检测 85.61% · 已过 80% 生产门禁</span>
+          <span class="badge badge-blue">2026 精确朝向 59.02%（+8.20pp 胜 v1.0）</span>
+          <span class="badge badge-gray">灰区路由 $0.67/千图 · 四斜向 50.0%</span>
         </div>
 
         <div class="mini-kpis">
           <div class="mini-kpi">
-            <div class="lbl">Box F1 · 零样本 → 最终版</div>
-            <div class="val good">49.54% → 85.61%</div>
-            <div class="sub">+36.07 pp · 95% CI [81.1%, 89.8%]</div>
+            <div class="lbl">Box F1 · 2026 零样本 / 生产保留</div>
+            <div class="val good">74.92% / 85.61%</div>
+            <div class="sub">YOLO26l +25.4pp 补回8漏检 · 生产保留 YOLO11m</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">Heading Acc · 朝向跃升</div>
-            <div class="val accent">8.82% → 53.28%</div>
-            <div class="sub">v1.0.0 50.8% · R4 斜向 53.9% / ±45° 86.9%</div>
+            <div class="lbl">Heading Acc · 2026 新高</div>
+            <div class="val accent">50.82% → 59.02%</div>
+            <div class="sub">3.8 Flash 0训练 · 四正向 70.8% / ±45° 88.52%</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">Blind Set · 独立盲测规模</div>
-            <div class="val">108 图 / 139 人</div>
-            <div class="sub">4 维防泄漏 0 交集 · FP 274 → 24 (-91.2%)</div>
+            <div class="lbl">灰区路由甜点 · 21.2% VLM</div>
+            <div class="val">$0.67 / 千图</div>
+            <div class="sub">精确 55.74% · 四斜向 50.0% · 省费 75.2%</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">Latency &amp; Cost · 速度与成本</div>
-            <div class="val">148.7 ms · $0</div>
-            <div class="sub">较零样本提速 8.49× · $0/千图本地 MPS</div>
+            <div class="lbl">零泄漏 &amp; 扰动自检</div>
+            <div class="val">108 图 / $1.00</div>
+            <div class="sub">全在 val 冻结 · 镜像等价验真 · 实付 $1.00 &lt; $1.50</div>
           </div>
         </div>
 
         <ul class="highlights">
-          <li><strong>交互式对照台</strong>：内嵌 14 张高清独立盲测图，支持 7 种视图平滑切换（GT|终版并排、叠加、v1.0.0、R4、零样本、GT、原图）与 9 朝向过滤。</li>
-          <li><strong>诚实边界</strong>：框检测 85.61% 已过线可直接预填；8 朝向严格准确率 50.82%–53.28%，建议「自动出框 + 朝向轻复核」。</li>
+          <li><strong>交互式 2024 vs 2026 对照台</strong>：内嵌 14 张高清盲测真图，支持 GT 与 Gemini 3.8 Flash / 混合灰区 / YOLO26l / v1.0.0 / R4 / 零样本丝滑切换与路由来源悬停。</li>
+          <li><strong>三档预算菜单</strong>：纯本地 $0（85.61% 框 / 53.3% 朝向）、灰区省钱版 $0.67/千图（55.7% / 斜向 50.0%）、全量 3.8 Flash $2.69/千图（59.02% / ±45° 88.5%）。</li>
         </ul>
       </div>
 
       <div class="cta-row">
-        <a class="cta-btn primary" href="./a16685.html">打开 A16685 可视化报告 →</a>
-        <span class="file-meta">a16685.html · 1.73 MB HD</span>
+        <a class="cta-btn primary" href="./a16685.html">打开 A16685（2026 升级版）→</a>
+        <span class="file-meta">a16685.html · 1.78 MB HD</span>
       </div>
     </article>
 
@@ -377,15 +377,15 @@
         </thead>
         <tbody>
           <tr class="row-pass">
-            <td><strong>A16685</strong></td>
-            <td>2D 矩形检测 + 9 值朝向属性</td>
-            <td>L4 定向微调 + 多模型协同</td>
+            <td><strong>A16685 (2026 升级)</strong></td>
+            <td>2D 矩形检测 + 9 选 1 朝向属性</td>
+            <td>YOLO11m 保留 + 2026 3.8 Flash / 灰区路由</td>
             <td class="num">108 盲测图 / 139 人</td>
-            <td class="num">49.54%</td>
-            <td class="num"><strong style="color:var(--green);">85.61%</strong></td>
-            <td class="num">148.7 ms</td>
-            <td class="num">$0 / 千图</td>
-            <td><span class="badge badge-green">框检测通过（85.61%）</span></td>
+            <td class="num">框 49.5% / 朝向 8.8%</td>
+            <td class="num"><strong style="color:var(--green);">框 85.61% / 朝向 59.02%</strong></td>
+            <td class="num">207ms ($0) / 2.3s (灰区)</td>
+            <td class="num">$0 / $0.67 / $2.69 千图</td>
+            <td><span class="badge badge-green">框检测通过（85.61%）· 朝向 +8.2pp</span></td>
             <td><a href="./a16685.html" style="color:var(--accent);font-weight:600;text-decoration:none;">查看报告 →</a></td>
           </tr>
           <tr style="background:#EFF6FF;">

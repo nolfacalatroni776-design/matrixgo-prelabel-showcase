@@ -203,7 +203,7 @@
     <div class="badges">
       <span class="badge badge-green">A16685 · YOLO11m 框 85.61% · helium 朝向 63.11% / 4-carbon ±45° 97.54% / 灰区 $0.53</span>
       <span class="badge badge-blue">A16609 · YOLO26l-seg 微调独立盲测 74.15% · mIoU 84.1% · 187ms · $0</span>
-      <span class="badge badge-blue">A16649 · 3D 点云 LiDAR：动态 3D@0.5 30.87% · 矿卡 BEV@0.5 41.67%</span>
+      <span class="badge badge-blue">A16649 · 3D 点云 L4 微调：动态核 71.5% · 矿卡 74.4% · 同尺 8 帧 47.5%</span>
       <span class="badge badge-gray">全高清离线内嵌 · 0 外链 · 0 凭据 · 0 PII</span>
     </div>
   </header>
@@ -307,52 +307,52 @@
       </div>
     </article>
 
-    <!-- Card 4: A16649 (3D LiDAR + 7-Cam Fusion) -->
+    <!-- Card 4: A16649 (3D LiDAR L4 Supervised Fine-Tuning) -->
     <article class="case-card" style="border-top:4px solid #0D9488;">
       <div>
-        <div class="card-kicker">3D LIDAR MODAL EXPANSION · 激光雷达 + 7 路环视相机融合试标</div>
-        <h2 class="card-title">A16649 · 露天矿区 3D 点云 LiDAR 融合拉框预标注</h2>
+        <div class="card-kicker">3D LIDAR L4 FINE-TUNED · 盲测 77 帧 / 1,249 GT（含原 8 帧锁定）</div>
+        <h2 class="card-title">A16649 · 露天矿区 3D 点云 LiDAR 监督微调</h2>
         <p class="card-desc">
-          跨 5 批次 8 条真实已验收 3D 帧（456,442 激光雷达点 + 56 张 1920×1080 标定相机图 + 147 个 3D 真值框），实测纯点云几何（L1）与 2026 YOLO26l-seg 视锥融合（L2）及 3 轮代码即模型 Keep/Revert 迭代。
+          3 阶段提分 17.5%→22.5%→47.5% (同尺8帧) · 全量盲测动态核 71.5% / 矿卡 74.4% · 239ms · $0
         </p>
         <div class="badges" style="margin:0 0 14px;">
-          <span class="badge badge-amber">80% 门禁：未过线（推荐 L4 3D 微调）</span>
-          <span class="badge badge-green">1:1 原生 3D 校验 191/191</span>
-          <span class="badge badge-blue">匹配 mBEV 78.6% / m3D 68.0%</span>
+          <span class="badge badge-blue">77 帧盲测 · 动态核 71.53% / 全类 44.39%</span>
+          <span class="badge badge-green">同尺 8 帧 47.51%（+25.0pp vs L2）</span>
+          <span class="badge badge-amber">未过 80% 线（挡墙 11% + 0点框 8.8%）</span>
         </div>
 
         <div class="mini-kpis">
           <div class="mini-kpi">
-            <div class="lbl">动态核心 3D@0.5 · 基座 → 终版</div>
-            <div class="val good">8.33% → 30.87%</div>
-            <div class="sub">跃升 3.71× · 3D@0.25 44.30% · 类无关 52.35%</div>
+            <div class="lbl">77 帧盲测 · 动态核 BEV@0.5</div>
+            <div class="val good">71.53%</div>
+            <div class="sub">3D@0.5 66.6% · 矿卡 74.4% · 装载机 100%</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">主力矿卡 BEV@0.5 · 匹配精度</div>
-            <div class="val accent">41.67% · 0.61m</div>
-            <div class="sub">匹配 mBEV 78.6% · 航向误差 3.0° · 召回 48.1%</div>
+            <div class="lbl">同尺 8 帧 · 全类 BEV@0.5</div>
+            <div class="val accent">47.51%</div>
+            <div class="sub">L1 17.5% → L2 22.5% → L4 47.5%</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">全量 12 类 BEV@0.5 · 协议校验</div>
-            <div class="val">22.52% · 191/191</div>
-            <div class="sub">点数核验 147/147 (0误差) · 49% 为静态挡墙/噪点</div>
+            <div class="lbl">几何精度 / 耗时 / 费用</div>
+            <div class="val">74.2% mBEV · $0</div>
+            <div class="sub">中心误差 0.28m · 239ms · 免费 T4 微调</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">速度与成本 · 7 相机 + 点云</div>
-            <div class="val">898 ms · $0</div>
-            <div class="sub">全本地 MPS · L1 纯几何仅 52 ms · $0/千帧</div>
+            <div class="lbl">零泄漏 / 1:1 原生校验</div>
+            <div class="val">0 泄漏 · 191/191</div>
+            <div class="sub">512 帧三切分 · 私有仓 3× Private</div>
           </div>
         </div>
 
         <ul class="highlights">
-          <li><strong>三联动交互式 3D 工作台</strong>：内嵌 8 帧量化 3D 点云 + 16 张真实标定相机图，支持 BEV 鸟瞰缩放、纯 Canvas 3D 透视自由旋转与相机 8 顶点实时投影。</li>
-          <li><strong>清晰 L4 破局路径</strong>：A16649 已沉淀 3,211 条已验收 3D 记录，推荐启动 BEVFusion / OpenPCDet + PTv3 定向微调冲刺 80%+ 生产门禁。</li>
+          <li><strong>交互 3D 工作台</strong>：BEV 缩放 + 360° 透视 + 7 路相机 1×–6× 灯箱 · 顶层防遮挡 GT 虚线。</li>
+          <li><strong>3 阶段迭代</strong>：L1 几何 17.5% → L2 视锥 22.5% → L4 微调 47.5% (8帧) / 动态核 71.5% (77帧)。</li>
         </ul>
       </div>
 
       <div class="cta-row">
-        <a class="cta-btn primary" style="background:#0F766E;" href="./lidar_a16649.html">打开 A16649 3D 点云交互报告 →</a>
-        <span class="file-meta">lidar_a16649.html · 1.57 MB 3D</span>
+        <a class="cta-btn primary" style="background:#0F766E;" href="./lidar_a16649.html">打开 A16649 3D 报告 →</a>
+        <span class="file-meta">lidar_a16649.html · 2.34 MB 3D</span>
       </div>
     </article>
   </main>
@@ -402,14 +402,14 @@
           </tr>
           <tr style="background:#F0FDFA;">
             <td><strong>A16649 (3D LiDAR)</strong></td>
-            <td>3D 点云 + 7 路相机融合 12 类拉框</td>
-            <td>L1 几何 vs 2026 YOLO26 视锥 + 代码迭代</td>
-            <td class="num">8 帧 / 45.6万点 / 147 GT</td>
-            <td class="num">全量 14.81% / 3D 8.33%</td>
-            <td class="num"><strong style="color:#0F766E;">全量 22.52% / 矿卡 41.67%</strong></td>
-            <td class="num">898 ms (L1 52 ms)</td>
+            <td>3D 点云 17 类拉框检测</td>
+            <td>L4 监督微调 (PillarVoxelCenterPoint)</td>
+            <td class="num">77 盲测帧 / 1,249 GT</td>
+            <td class="num">L1 17.5% / L2 22.5%</td>
+            <td class="num"><strong style="color:#0F766E;">动态 71.5% / 全类 44.4% (8帧 47.5%)</strong></td>
+            <td class="num">238.8 ms</td>
             <td class="num">$0 / 千帧</td>
-            <td><span class="badge badge-amber">未过线（推荐 BEVFusion/PTv3 微调）</span></td>
+            <td><span class="badge badge-amber">未过 80%（挡墙待语义分割）</span></td>
             <td><a href="./lidar_a16649.html" style="color:#0F766E;font-weight:700;text-decoration:none;">查看 3D 报告 →</a></td>
           </tr>
         </tbody>

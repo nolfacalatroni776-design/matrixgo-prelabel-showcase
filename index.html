@@ -198,162 +198,112 @@
     <div class="kicker">MATRIXGO MULTIMODAL PRELABEL SHOWCASE · 2D CV + 3D LIDAR · PUBLIC SANITIZED</div>
     <h1>MatrixGo 多模态预标注可视化评估报告合集（2D CV + 3D 点云）</h1>
     <p class="subtitle">
-      收录真实业务数据集的公开脱敏可视化报告：包括<strong>独立盲测通过 80% 生产门禁的高分标杆（A16685）</strong>、<strong>2026 新一代 SOTA 开源+商业付费 ROI 横评升级版（A16609 v2）</strong>、<strong>新增 3D 点云 LiDAR + 7 路环视相机融合预标注试标报告（A16649）</strong>，以及 <strong>2024 旧代零样本诊断留档（A16609 v1）</strong>。
+      收录真实业务数据集的公开脱敏可视化评估报告：涵盖<strong>独立盲测通过 80% 生产门禁的 2D 行人方向标杆（A16685）</strong>、<strong>YOLO26l-seg 定向微调港口 42 类实例分割（A16609，独立盲测 74.15%）</strong>，以及 <strong>3D 点云 LiDAR + 7 路环视相机融合预标注（A16649）</strong>。
     </p>
     <div class="badges">
-      <span class="badge badge-green">A16685 · 2026 升级版：框 85.61% · 朝向 59.02% / 混合 $0.67 千图</span>
-      <span class="badge badge-blue">A16609 v2 · 2026 混合 SOTA 41.39%（纯开源 $0 达 36.34%）</span>
-      <span class="badge badge-blue">A16649 · 3D 点云 LiDAR：动态 3D@0.5 跃升 3.71× · 矿卡 BEV@0.5 41.67%</span>
-      <span class="badge badge-amber">A16609 v1 旧版留档 6.64% → 30.58%</span>
+      <span class="badge badge-green">A16685 · YOLO11m 框 85.61% · 3.8 Flash 朝向 59.02% / 灰区混合 $0.67 千图</span>
+      <span class="badge badge-blue">A16609 · YOLO26l-seg 微调独立盲测 74.15% · mIoU 84.1% · 187ms · $0</span>
+      <span class="badge badge-blue">A16649 · 3D 点云 LiDAR：动态 3D@0.5 30.87% · 矿卡 BEV@0.5 41.67%</span>
       <span class="badge badge-gray">全高清离线内嵌 · 0 外链 · 0 凭据 · 0 PII</span>
     </div>
   </header>
 
   <main class="cards-grid">
-    <!-- Card 1: A16685 (2026 SOTA Upgraded In-Place) -->
+    <!-- Card 1: A16685 (Final Optimal Delivery Lineup) -->
     <article class="case-card pass-card">
       <div>
-        <div class="card-kicker">2026 SOTA UPGRADED · 独立盲测过线标杆</div>
-        <h2 class="card-title">A16685 · 2D 行人检测与 9 选 1 朝向（2026 新能力重跑版）</h2>
+        <div class="card-kicker">BENCHMARK PASS · 最终交付过线标杆</div>
+        <h2 class="card-title">A16685 · 2D 行人检测与 9 选 1 朝向最终预标注方案</h2>
         <p class="card-desc">
-          同一套四维隔离 108 张独立盲测（139 个行人真值）正面对比 2024 旧代基线与 2026 新能力：YOLO26l 零样本检测（+25.4pp 胜旧零样本）、商业前沿 Gemini 3.8 Flash 双视角朝向精判（59.02% 精确 / 88.52% ±45°）及预算感知灰区混合路由 Pareto ROI 方案。
+          严格四维隔离 108 张独立盲测（139 个行人真值），直接呈现最终性价比最优交付方案：微调 YOLO11m@1280 行人检测框（85.61% 过 80% 门禁），配三档最终朝向配置——灰区混合省钱档（55.74% / $0.67/千图）、商业高精度档（Gemini 3.8 Flash 59.02% / ±45° 88.52%）与纯开源 R4 档（53.28% / $0）。
         </p>
         <div class="badges" style="margin:0 0 14px;">
-          <span class="badge badge-green">框检测 85.61% · 已过 80% 生产门禁</span>
-          <span class="badge badge-blue">2026 精确朝向 59.02%（+8.20pp 胜 v1.0）</span>
-          <span class="badge badge-gray">灰区路由 $0.67/千图 · 四斜向 50.0%</span>
+          <span class="badge badge-green">YOLO11m 检测框 85.61% · 过 80% 门禁</span>
+          <span class="badge badge-blue">3.8 Flash 朝向 59.02% · ±45° 88.52%</span>
+          <span class="badge badge-gray">灰区省钱档 $0.67/千图 · 四斜向 50.0%</span>
         </div>
 
         <div class="mini-kpis">
           <div class="mini-kpi">
-            <div class="lbl">Box F1 · 2026 零样本 / 生产保留</div>
-            <div class="val good">74.92% / 85.61%</div>
-            <div class="sub">YOLO26l +25.4pp 补回8漏检 · 生产保留 YOLO11m</div>
+            <div class="lbl">主检测框 F1 · YOLO11m@1280</div>
+            <div class="val good">85.61%</div>
+            <div class="sub">95% CI [81.0%, 89.8%] · 已过 80% 门禁</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">Heading Acc · 2026 新高</div>
-            <div class="val accent">50.82% → 59.02%</div>
-            <div class="sub">3.8 Flash 0训练 · 四正向 70.8% / ±45° 88.52%</div>
+            <div class="lbl">商业高精度档 · 3.8 Flash 双视角</div>
+            <div class="val accent">59.02% · ±45° 88.5%</div>
+            <div class="sub">四正向 70.8% · $2.69/千图（标准 $5.38）</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">灰区路由甜点 · 21.2% VLM</div>
+            <div class="lbl">推荐 · 灰区混合省钱档 (21.2%)</div>
             <div class="val">$0.67 / 千图</div>
             <div class="sub">精确 55.74% · 四斜向 50.0% · 省费 75.2%</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">零泄漏 &amp; 扰动自检</div>
-            <div class="val">108 图 / $1.00</div>
-            <div class="sub">全在 val 冻结 · 镜像等价验真 · 实付 $1.00 &lt; $1.50</div>
+            <div class="lbl">纯开源 $0 档 · R4 圆环头</div>
+            <div class="val">53.28% · $0</div>
+            <div class="sub">四斜向 53.85% · 镜像一致 99.3% · 206.9ms</div>
           </div>
         </div>
 
         <ul class="highlights">
-          <li><strong>交互式 2024 vs 2026 对照台</strong>：内嵌 14 张高清盲测真图，支持 GT 与 Gemini 3.8 Flash / 混合灰区 / YOLO26l / v1.0.0 / R4 / 零样本丝滑切换与路由来源悬停。</li>
-          <li><strong>三档预算菜单</strong>：纯本地 $0（85.61% 框 / 53.3% 朝向）、灰区省钱版 $0.67/千图（55.7% / 斜向 50.0%）、全量 3.8 Flash $2.69/千图（59.02% / ±45° 88.5%）。</li>
+          <li><strong>交互式最终输出对照台</strong>：内嵌 14 张高清盲测真图，默认直出「GT | 最终预标」并排/叠加，支持三档交付配置一键切换与路由来源悬停。</li>
+          <li><strong>三档预算菜单</strong>：纯开源 $0（YOLO11m+R4）、灰区省钱 $0.67/千图（斜向 50.0%）、商业全量 $2.69/千图（精确 59.02% / ±45° 88.5%）。</li>
         </ul>
       </div>
 
       <div class="cta-row">
-        <a class="cta-btn primary" href="./a16685.html">打开 A16685（2026 升级版）→</a>
-        <span class="file-meta">a16685.html · 1.78 MB HD</span>
+        <a class="cta-btn primary" href="./a16685.html">打开 A16685 最终交付报告 →</a>
+        <span class="file-meta">a16685.html · 1.75 MB HD</span>
       </div>
     </article>
 
-    <!-- Card 2: A16609 v2 (2026 SOTA + ROI) -->
-    <article class="case-card" style="border-top:4px solid #1E40AF;">
+    <!-- Card 2: A16609 (YOLO26l-seg Fine-Tuned Final Delivery) -->
+    <article class="case-card" style="border-top:4px solid #0F766E;">
       <div>
-        <div class="card-kicker">2026 SOTA V2 · 开源 + 商业付费 ROI 同尺子横评</div>
-        <h2 class="card-title">A16609 v2 · 2026 新一代港口 42 类分割与 ROI 报告</h2>
+        <div class="card-kicker">FINE-TUNED FINAL · 四维零泄漏定向微调独立盲测</div>
+        <h2 class="card-title">A16609 · 港口 42 类 2D 实例分割（YOLO26l-seg 微调终版）</h2>
         <p class="card-desc">
-          在同一批 10 条 / 96 帧 / 1,109 GT 上正面对比 2024 旧代基线与 2026 新一代开源（YOLO26l-seg、YOLOE-26 文本/视觉提示）及商业付费前沿模型（Gemini 3.8 Flash / 3.5 Lite / 3.1 Pro + MobileSAM）。
+          基于新模板 v35（42 类港口前视本体）四维严格零泄漏切分（训练 430 帧 / 验证 90 帧 / 冻结盲测 136 帧），采用 YOLO26l-seg 定向微调 + L1 跨类多边形 NMS 终版方案，全本地免费推理。
         </p>
         <div class="badges" style="margin:0 0 14px;">
-          <span class="badge badge-blue">2026 混合最优 S4：41.39%（+10.81pp 胜旧最优）</span>
-          <span class="badge badge-green">纯开源 $0 最优：36.34%（提速 5.3×）</span>
-          <span class="badge badge-amber">冷启动辅助预填 · 冲 80% 需微调</span>
+          <span class="badge badge-green">136 帧独立盲测 Mask F1：74.15%（P 83.3%）</span>
+          <span class="badge badge-blue">匹配 mIoU 84.1% · 港口专有类 75.6%</span>
+          <span class="badge badge-amber">差 5.85pp 过 80% 门禁（补标 150–200 条稳过）</span>
         </div>
 
         <div class="mini-kpis">
           <div class="mini-kpi">
-            <div class="lbl">Mask F1 · 旧最优 → 2026 混合</div>
-            <div class="val accent">30.58% → 41.39%</div>
-            <div class="sub">Port F1 28.3% → 40.2% · TP 280 → 423 (+51%)</div>
+            <div class="lbl">独立盲测 136 帧 Mask F1</div>
+            <div class="val good">74.15%</div>
+            <div class="sub">精确率 83.3% · 召回 66.8% · Box F1 73.71%</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">纯开源 $0 最优 · S4-OSS</div>
-            <div class="val good">36.34% · 567ms</div>
-            <div class="sub">YOLOE-26 视觉提示 28.23% (2.63× 文本提示)</div>
+            <div class="lbl">匹配轮廓精度 &amp; 港口专有</div>
+            <div class="val accent">84.1% / 75.6%</div>
+            <div class="sub">验证集 80.17% · container 78.8%+ · car 87%+</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">商业甜点 · Gemini 3.8 Flash</div>
-            <div class="val">$3.12 / 千帧</div>
-            <div class="sub">全 96 帧实付 $0.30 · 促销至 12/31（标准 $6.24）</div>
+            <div class="lbl">端到端耗时 &amp; 推理成本</div>
+            <div class="val">187.2 ms · $0</div>
+            <div class="sub">本地 MPS 实测 · 云端微调与推理均为 $0/千帧</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">双口径实测 · 3.8 Flash vs 3.1 Pro</div>
-            <div class="val">33.0% vs 32.0%</div>
-            <div class="sub">3.8 Flash 同 10 帧反超 Pro 且便宜 3.3×</div>
+            <div class="lbl">零泄漏 &amp; 原生协议校验</div>
+            <div class="val">0 泄漏 · 188/188</div>
+            <div class="sub">四维指纹跨集=0 · 私有仓 3× Private 回读</div>
           </div>
         </div>
 
         <ul class="highlights">
-          <li><strong>7 路线高清交互工作台</strong>：支持 GT 与 2024 旧代 / YOLO26 / YOLOE-26 VP / Gemini 3.8 / 纯开源最优 / 混合最优实时切换对照。</li>
-          <li><strong>开源 vs 商业 ROI 看板</strong>：内嵌成本-精度帕累托前沿图、双口径核验账单（总实付 $0.59 &lt; $1.50 预算锁）及 Keep/Revert 审计账本。</li>
+          <li><strong>防遮挡交互质检画布</strong>：内嵌全部 14 条盲测记录，支持并排/叠加（GT 亮色虚线顶层+错位标签）/仅预标/仅GT/原图、仅看漏检误检、1×–6× 同步缩放平移与全屏放大灯箱。</li>
+          <li><strong>诚实 80% 门禁与消融审计</strong>：完整公开验证集 Keep/Revert 账本（含 ByteTrack 诚实回退）及剩余 Top-3 错因切片，明确补标 150–200 条即可稳跨 80%。</li>
         </ul>
       </div>
 
       <div class="cta-row">
-        <a class="cta-btn primary" style="background:var(--accent);" href="./a16609_v2.html">打开 A16609 v2（2026 SOTA）→</a>
-        <span class="file-meta">a16609_v2.html · 2.96 MB HD</span>
-      </div>
-    </article>
-
-    <!-- Card 3: A16609 v1 Archive -->
-    <article class="case-card diag-card">
-      <div>
-        <div class="card-kicker">2024 ARCHIVE · 旧代零样本港口试标留档</div>
-        <h2 class="card-title">A16609 v1 · 旧代 YOLO11 + GDINO 试标诊断留档</h2>
-        <p class="card-desc">
-          覆盖 Batch 6 分层抽样 10 条连续序列（全量 96 帧、1,109 个人工质检真值多边形、42 类复杂港口本体），完整记录 $0 开源三路线横评与「代码即模型」Keep/Revert 确定性迭代。
-        </p>
-        <div class="badges" style="margin:0 0 14px;">
-          <span class="badge badge-red">80% 门禁：未达标（需 L4 微调）</span>
-          <span class="badge badge-gray">1:1 原生封装 188/188</span>
-          <span class="badge badge-gray">匹配轮廓 mIoU 81.3%</span>
-        </div>
-
-        <div class="mini-kpis">
-          <div class="mini-kpi">
-            <div class="lbl">Mask F1 · 基座 → 代码仲裁</div>
-            <div class="val accent">6.64% → 30.58%</div>
-            <div class="sub">较开放词汇原样 +21.64 pp（4.61× 提升）</div>
-          </div>
-          <div class="mini-kpi">
-            <div class="lbl">Matched mIoU · 轮廓精度</div>
-            <div class="val">81.3%</div>
-            <div class="sub">car 92.8% · container 84.7% · crane_leg 79.4%</div>
-          </div>
-          <div class="mini-kpi">
-            <div class="lbl">Pilot Scope · 试标评测规模</div>
-            <div class="val">10 条 / 96 帧</div>
-            <div class="sub">1,109 个 GT 多边形 · 91.0% 为港口专有类</div>
-          </div>
-          <div class="mini-kpi">
-            <div class="lbl">Cost · 推理与试标费用</div>
-            <div class="val">$0 / 千帧</div>
-            <div class="sub">YOLO11l-seg + GDINO + MobileSAM 全本地</div>
-          </div>
-        </div>
-
-        <ul class="highlights">
-          <li><strong>交互式多边形工作台</strong>：内嵌全部 10 条样本 30 帧高清图，按 42 类模板原色绘制，支持 GT vs 路线 A/B/C 叠加与并排对照。</li>
-          <li><strong>清晰破局路线</strong>：定位密集叠箱与高耸堆高机为 L4 感知瓶颈，建议复用历史质检真值启动 YOLO11l-seg 定向微调冲刺 80%+。</li>
-        </ul>
-      </div>
-
-      <div class="cta-row">
-        <a class="cta-btn" href="./a16609.html">打开 A16609 可视化报告 →</a>
-        <span class="file-meta">a16609.html · 3.02 MB HD</span>
+        <a class="cta-btn primary" style="background:#0F766E;" href="./a16609.html">打开 A16609 最终交付报告 →</a>
+        <span class="file-meta">a16609.html · 3.67 MB HD</span>
       </div>
     </article>
 
@@ -427,40 +377,28 @@
         </thead>
         <tbody>
           <tr class="row-pass">
-            <td><strong>A16685 (2026 升级)</strong></td>
+            <td><strong>A16685</strong></td>
             <td>2D 矩形检测 + 9 选 1 朝向属性</td>
-            <td>YOLO11m 保留 + 2026 3.8 Flash / 灰区路由</td>
+            <td>YOLO11m + R4 / 灰区混合 / 3.8 Flash</td>
             <td class="num">108 盲测图 / 139 人</td>
-            <td class="num">框 49.5% / 朝向 8.8%</td>
+            <td class="num">纯开源 R4 53.28%</td>
             <td class="num"><strong style="color:var(--green);">框 85.61% / 朝向 59.02%</strong></td>
             <td class="num">207ms ($0) / 2.3s (灰区)</td>
             <td class="num">$0 / $0.67 / $2.69 千图</td>
-            <td><span class="badge badge-green">框检测通过（85.61%）· 朝向 +8.2pp</span></td>
+            <td><span class="badge badge-green">框检测通过（85.61%）· ±45° 88.5%</span></td>
             <td><a href="./a16685.html" style="color:var(--accent);font-weight:600;text-decoration:none;">查看报告 →</a></td>
           </tr>
-          <tr style="background:#EFF6FF;">
-            <td><strong>A16609 v2 (2026)</strong></td>
+          <tr style="background:#ECFDF5;">
+            <td><strong>A16609</strong></td>
             <td>42 类 2D 实例多边形分割</td>
-            <td>2026 开源+商业混合 SOTA（0训练）</td>
-            <td class="num">10 条 / 96 帧 / 1,109 GT</td>
-            <td class="num">30.58% (旧最优)</td>
-            <td class="num"><strong style="color:var(--accent);">41.39% (纯开源 36.34%)</strong></td>
-            <td class="num">567 ms (开源) / 10.1s</td>
-            <td class="num">$0 / $3.12 千帧</td>
-            <td><span class="badge badge-blue">冷启动辅助预填（冲 80% 需 L4 微调）</span></td>
-            <td><a href="./a16609_v2.html" style="color:var(--accent);font-weight:700;text-decoration:none;">查看 v2 →</a></td>
-          </tr>
-          <tr>
-            <td><strong>A16609 v1 (旧档)</strong></td>
-            <td>42 类 2D 实例多边形分割</td>
-            <td>2024 旧代零样本 + 代码仲裁</td>
-            <td class="num">10 条 / 96 帧 / 1,109 GT</td>
-            <td class="num">6.64%</td>
-            <td class="num">30.58%</td>
-            <td class="num">3,017.6 ms</td>
+            <td>YOLO26l-seg 定向微调 + L1 跨类 NMS</td>
+            <td class="num">14 条 / 136 帧 / 1,518 GT</td>
+            <td class="num">验证集 80.17%</td>
+            <td class="num"><strong style="color:#0F766E;">盲测 74.15% (mIoU 84.1%)</strong></td>
+            <td class="num">187.2 ms</td>
             <td class="num">$0 / 千帧</td>
-            <td><span class="badge badge-amber">旧版留档对照</span></td>
-            <td><a href="./a16609.html" style="color:var(--ink-2);font-weight:600;text-decoration:none;">查看旧版 →</a></td>
+            <td><span class="badge badge-amber">差 5.85pp 过 80%（补标 150–200 条）</span></td>
+            <td><a href="./a16609.html" style="color:#0F766E;font-weight:700;text-decoration:none;">查看报告 →</a></td>
           </tr>
           <tr style="background:#F0FDFA;">
             <td><strong>A16649 (3D LiDAR)</strong></td>

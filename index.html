@@ -261,48 +261,48 @@
     <!-- Card 2: A16609 (YOLO26l-seg Fine-Tuned Final Delivery) -->
     <article class="case-card" style="border-top:4px solid #0F766E;">
       <div>
-        <div class="card-kicker">FINE-TUNED FINAL · 四维零泄漏定向微调独立盲测</div>
-        <h2 class="card-title">A16609 · 港口 42 类 2D 实例分割（YOLO26l-seg 微调终版）</h2>
+        <div class="card-kicker">FINE-TUNED · 盲测 136 帧 / 1,518 GT</div>
+        <h2 class="card-title">A16609 · 港口 42 类 2D 实例分割</h2>
         <p class="card-desc">
-          基于新模板 v35（42 类港口前视本体）四维严格零泄漏切分（训练 430 帧 / 验证 90 帧 / 冻结盲测 136 帧），采用 YOLO26l-seg 定向微调 + L1 跨类多边形 NMS 终版方案，全本地免费推理。
+          5 阶段提分 6.3%→70.4% (96帧) / 74.15% (136帧) · mIoU 84.1% · 187.2ms · $0
         </p>
         <div class="badges" style="margin:0 0 14px;">
-          <span class="badge badge-green">136 帧独立盲测 Mask F1：74.15%（P 83.3%）</span>
-          <span class="badge badge-blue">匹配 mIoU 84.1% · 港口专有类 75.6%</span>
-          <span class="badge badge-amber">差 5.85pp 过 80% 门禁（补标 150–200 条稳过）</span>
+          <span class="badge badge-green">136 帧盲测 F1 74.15%（P 83.3%）</span>
+          <span class="badge badge-blue">mIoU 84.1% · 港口类 75.6%</span>
+          <span class="badge badge-amber">距 80% 线差 5.85pp（需补 150–200 条）</span>
         </div>
 
         <div class="mini-kpis">
           <div class="mini-kpi">
-            <div class="lbl">独立盲测 136 帧 Mask F1</div>
+            <div class="lbl">136 帧盲测 Mask F1</div>
             <div class="val good">74.15%</div>
-            <div class="sub">精确率 83.3% · 召回 66.8% · Box F1 73.71%</div>
+            <div class="sub">P 83.3% · R 66.8% · Box 73.71%</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">匹配轮廓精度 &amp; 港口专有</div>
+            <div class="lbl">轮廓 mIoU / 港口专有类</div>
             <div class="val accent">84.1% / 75.6%</div>
-            <div class="sub">验证集 80.17% · container 78.8%+ · car 87%+</div>
+            <div class="sub">验证集 80.17% · container 78.8%+</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">端到端耗时 &amp; 推理成本</div>
+            <div class="lbl">速度 / 费用</div>
             <div class="val">187.2 ms · $0</div>
-            <div class="sub">本地 MPS 实测 · 云端微调与推理均为 $0/千帧</div>
+            <div class="sub">本地 MPS 推理 · 免费 T4 微调</div>
           </div>
           <div class="mini-kpi">
-            <div class="lbl">零泄漏 &amp; 原生协议校验</div>
+            <div class="lbl">零泄漏 / 原生协议</div>
             <div class="val">0 泄漏 · 188/188</div>
-            <div class="sub">四维指纹跨集=0 · 私有仓 3× Private 回读</div>
+            <div class="sub">4 维指纹跨集=0 · 私有仓 3× Private</div>
           </div>
         </div>
 
         <ul class="highlights">
-          <li><strong>防遮挡交互质检画布</strong>：内嵌全部 14 条盲测记录，支持并排/叠加（GT 亮色虚线顶层+错位标签）/仅预标/仅GT/原图、仅看漏检误检、1×–6× 同步缩放平移与全屏放大灯箱。</li>
-          <li><strong>诚实 80% 门禁与消融审计</strong>：完整公开验证集 Keep/Revert 账本（含 ByteTrack 诚实回退）及剩余 Top-3 错因切片，明确补标 150–200 条即可稳跨 80%。</li>
+          <li><strong>交互画布</strong>：14 条盲测记录 · 顶层亮青虚线 GT 叠加 · 漏检筛选 · 1×–6× 同步缩放与全屏灯箱。</li>
+          <li><strong>5 阶段迭代</strong>：6.3% → 28.2% → 36.3% → 41.4% → 69.3% → 70.4% (96帧) / 74.2% (136帧)。</li>
         </ul>
       </div>
 
       <div class="cta-row">
-        <a class="cta-btn primary" style="background:#0F766E;" href="./a16609.html">打开 A16609 最终交付报告 →</a>
+        <a class="cta-btn primary" style="background:#0F766E;" href="./a16609.html">打开 A16609 报告 →</a>
         <span class="file-meta">a16609.html · 3.67 MB HD</span>
       </div>
     </article>

@@ -198,12 +198,13 @@
     <div class="kicker">MATRIXGO CV PRELABEL SHOWCASE · PUBLIC SANITIZED EDITION</div>
     <h1>MatrixGo 计算机视觉预标注可视化评估报告合集</h1>
     <p class="subtitle">
-      收录两份真实业务数据集的全本地 $0 开源模型实测可视化报告：一份为<strong>已完成定向微调与多模型协同、独立盲测通过 80% 生产门禁的高分标杆（A16685）</strong>，另一份为<strong>面向 42 类港口专有语义的零样本多路线横评与代码仲裁诊断报告（A16609）</strong>。
+      收录真实业务数据集的公开脱敏可视化报告：包括<strong>独立盲测通过 80% 生产门禁的高分标杆（A16685）</strong>、<strong>2026 新一代 SOTA 开源+商业付费 ROI 横评升级版（A16609 v2）</strong>，以及 <strong>2024 旧代零样本诊断留档（A16609 v1）</strong>。
     </p>
     <div class="badges">
       <span class="badge badge-green">A16685 框检测 F1 85.61% · 通过 80% 生产门禁</span>
-      <span class="badge badge-amber">A16609 零样本 6.64% → 30.58% · 4.61× 代码提分诊断</span>
-      <span class="badge badge-blue">全高清离线内嵌 · 0 外链 · 0 凭据 · 0 PII</span>
+      <span class="badge badge-blue">A16609 v2 · 2026 混合 SOTA 41.39%（纯开源 $0 达 36.34%）</span>
+      <span class="badge badge-amber">A16609 v1 旧版留档 6.64% → 30.58%</span>
+      <span class="badge badge-gray">全高清离线内嵌 · 0 外链 · 0 凭据 · 0 PII</span>
     </div>
   </header>
 
@@ -257,11 +258,60 @@
       </div>
     </article>
 
-    <!-- Card 2: A16609 -->
+    <!-- Card 2: A16609 v2 (2026 SOTA + ROI) -->
+    <article class="case-card" style="border-top:4px solid #1E40AF;">
+      <div>
+        <div class="card-kicker">2026 SOTA V2 · 开源 + 商业付费 ROI 同尺子横评</div>
+        <h2 class="card-title">A16609 v2 · 2026 新一代港口 42 类分割与 ROI 报告</h2>
+        <p class="card-desc">
+          在同一批 10 条 / 96 帧 / 1,109 GT 上正面对比 2024 旧代基线与 2026 新一代开源（YOLO26l-seg、YOLOE-26 文本/视觉提示）及商业付费前沿模型（Gemini 3.8 Flash / 3.5 Lite / 3.1 Pro + MobileSAM）。
+        </p>
+        <div class="badges" style="margin:0 0 14px;">
+          <span class="badge badge-blue">2026 混合最优 S4：41.39%（+10.81pp 胜旧最优）</span>
+          <span class="badge badge-green">纯开源 $0 最优：36.34%（提速 5.3×）</span>
+          <span class="badge badge-amber">冷启动辅助预填 · 冲 80% 需微调</span>
+        </div>
+
+        <div class="mini-kpis">
+          <div class="mini-kpi">
+            <div class="lbl">Mask F1 · 旧最优 → 2026 混合</div>
+            <div class="val accent">30.58% → 41.39%</div>
+            <div class="sub">Port F1 28.3% → 40.2% · TP 280 → 423 (+51%)</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="lbl">纯开源 $0 最优 · S4-OSS</div>
+            <div class="val good">36.34% · 567ms</div>
+            <div class="sub">YOLOE-26 视觉提示 28.23% (2.63× 文本提示)</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="lbl">商业甜点 · Gemini 3.8 Flash</div>
+            <div class="val">$3.12 / 千帧</div>
+            <div class="sub">全 96 帧实付 $0.30 · 促销至 12/31（标准 $6.24）</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="lbl">双口径实测 · 3.8 Flash vs 3.1 Pro</div>
+            <div class="val">33.0% vs 32.0%</div>
+            <div class="sub">3.8 Flash 同 10 帧反超 Pro 且便宜 3.3×</div>
+          </div>
+        </div>
+
+        <ul class="highlights">
+          <li><strong>7 路线高清交互工作台</strong>：支持 GT 与 2024 旧代 / YOLO26 / YOLOE-26 VP / Gemini 3.8 / 纯开源最优 / 混合最优实时切换对照。</li>
+          <li><strong>开源 vs 商业 ROI 看板</strong>：内嵌成本-精度帕累托前沿图、双口径核验账单（总实付 $0.59 &lt; $1.50 预算锁）及 Keep/Revert 审计账本。</li>
+        </ul>
+      </div>
+
+      <div class="cta-row">
+        <a class="cta-btn primary" style="background:var(--accent);" href="./a16609_v2.html">打开 A16609 v2（2026 SOTA）→</a>
+        <span class="file-meta">a16609_v2.html · 2.96 MB HD</span>
+      </div>
+    </article>
+
+    <!-- Card 3: A16609 v1 Archive -->
     <article class="case-card diag-card">
       <div>
-        <div class="card-kicker">ZERO-SHOT PILOT · 港口 42 类多边形试标诊断</div>
-        <h2 class="card-title">A16609 · 港口无人集卡前视 2D 多边形分割</h2>
+        <div class="card-kicker">2024 ARCHIVE · 旧代零样本港口试标留档</div>
+        <h2 class="card-title">A16609 v1 · 旧代 YOLO11 + GDINO 试标诊断留档</h2>
         <p class="card-desc">
           覆盖 Batch 6 分层抽样 10 条连续序列（全量 96 帧、1,109 个人工质检真值多边形、42 类复杂港口本体），完整记录 $0 开源三路线横评与「代码即模型」Keep/Revert 确定性迭代。
         </p>
@@ -338,17 +388,29 @@
             <td><span class="badge badge-green">框检测通过（85.61%）</span></td>
             <td><a href="./a16685.html" style="color:var(--accent);font-weight:600;text-decoration:none;">查看报告 →</a></td>
           </tr>
-          <tr>
-            <td><strong>A16609</strong></td>
+          <tr style="background:#EFF6FF;">
+            <td><strong>A16609 v2 (2026)</strong></td>
             <td>42 类 2D 实例多边形分割</td>
-            <td>L1 零样本横评 + 代码仲裁</td>
+            <td>2026 开源+商业混合 SOTA（0训练）</td>
+            <td class="num">10 条 / 96 帧 / 1,109 GT</td>
+            <td class="num">30.58% (旧最优)</td>
+            <td class="num"><strong style="color:var(--accent);">41.39% (纯开源 36.34%)</strong></td>
+            <td class="num">567 ms (开源) / 10.1s</td>
+            <td class="num">$0 / $3.12 千帧</td>
+            <td><span class="badge badge-blue">冷启动辅助预填（冲 80% 需 L4 微调）</span></td>
+            <td><a href="./a16609_v2.html" style="color:var(--accent);font-weight:700;text-decoration:none;">查看 v2 →</a></td>
+          </tr>
+          <tr>
+            <td><strong>A16609 v1 (旧档)</strong></td>
+            <td>42 类 2D 实例多边形分割</td>
+            <td>2024 旧代零样本 + 代码仲裁</td>
             <td class="num">10 条 / 96 帧 / 1,109 GT</td>
             <td class="num">6.64%</td>
-            <td class="num"><strong style="color:var(--accent);">30.58%</strong></td>
+            <td class="num">30.58%</td>
             <td class="num">3,017.6 ms</td>
             <td class="num">$0 / 千帧</td>
-            <td><span class="badge badge-amber">未过线（待 L4 微调）</span></td>
-            <td><a href="./a16609.html" style="color:var(--accent);font-weight:600;text-decoration:none;">查看报告 →</a></td>
+            <td><span class="badge badge-amber">旧版留档对照</span></td>
+            <td><a href="./a16609.html" style="color:var(--ink-2);font-weight:600;text-decoration:none;">查看旧版 →</a></td>
           </tr>
         </tbody>
       </table>

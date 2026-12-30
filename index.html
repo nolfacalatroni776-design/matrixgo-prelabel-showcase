@@ -212,10 +212,10 @@
     <!-- Card 1: A16685 (Final Optimal Delivery Lineup) -->
     <article class="case-card pass-card">
       <div>
-        <div class="card-kicker">BENCHMARK PASS · 最终交付过线标杆</div>
-        <h2 class="card-title">A16685 · 2D 行人检测与 9 选 1 朝向最终预标注方案</h2>
+        <div class="card-kicker">BENCHMARK PASS · 盲测 108 图 / 139 人</div>
+        <h2 class="card-title">A16685 · 2D 行人检测与 9 选 1 朝向</h2>
         <p class="card-desc">
-          严格四维隔离 108 张独立盲测（139 个行人真值），直接呈现最终性价比最优交付方案：微调 YOLO11m@1280 行人检测框（85.61% 过 80% 门禁），配三档最终朝向配置——灰区混合省钱档（55.74% / $0.67/千图）、商业高精度档（Gemini 3.8 Flash 59.02% / ±45° 88.52%）与纯开源 R4 档（53.28% / $0）。
+          框 F1 74.9%→85.6%（过 80% 线）· 朝向 53.3%($0) / 55.7%($0.67) / 59.0%($2.69)
         </p>
         <div class="badges" style="margin:0 0 14px;">
           <span class="badge badge-green">YOLO11m 检测框 85.61% · 过 80% 门禁</span>
@@ -247,14 +247,14 @@
         </div>
 
         <ul class="highlights">
-          <li><strong>交互式最终输出对照台</strong>：内嵌 14 张高清盲测真图，默认直出「GT | 最终预标」并排/叠加，支持三档交付配置一键切换与路由来源悬停。</li>
-          <li><strong>三档预算菜单</strong>：纯开源 $0（YOLO11m+R4）、灰区省钱 $0.67/千图（斜向 50.0%）、商业全量 $2.69/千图（精确 59.02% / ±45° 88.5%）。</li>
+          <li><strong>交互对照台</strong>：14 张盲测真图 · 外扩绿虚线 GT 叠加 · 1×–6× 同步缩放与全屏灯箱。</li>
+          <li><strong>4 阶段迭代</strong>：YOLO26l 74.9% → YOLO11m 85.6% → R4 53.3% → 灰区 55.7% / 全量 59.0%。</li>
         </ul>
       </div>
 
       <div class="cta-row">
-        <a class="cta-btn primary" href="./a16685.html">打开 A16685 最终交付报告 →</a>
-        <span class="file-meta">a16685.html · 1.86 MB HD</span>
+        <a class="cta-btn primary" href="./a16685.html">打开 A16685 报告 →</a>
+        <span class="file-meta">a16685.html · 1.87 MB HD</span>
       </div>
     </article>
 

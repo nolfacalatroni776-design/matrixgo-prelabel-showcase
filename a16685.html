@@ -235,6 +235,50 @@
 
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .iter-flow {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    margin-bottom: 18px; position: relative;
+  }
+  .iter-step {
+    position: relative; background: var(--bg); border: 1px solid var(--border);
+    border-top: 3px solid var(--border-strong); border-radius: 6px; padding: 14px 15px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .iter-step.s1 { border-top-color: #64748B; }
+  .iter-step.s2 { border-top-color: #16A34A; background: #F7FDF9; }
+  .iter-step.s3 { border-top-color: #0284C7; background: #F5FAFF; }
+  .iter-step.s4 { border-top-color: #6D28D9; background: #FAF8FF; }
+  .iter-step-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .iter-tag { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.04em; }
+  .iter-delta {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+    background: var(--green-soft); color: var(--green); border: 1px solid #BBF7D0;
+  }
+  .iter-delta.purple { background: var(--purple-soft); color: var(--purple); border-color: #DDD6FE; }
+  .iter-delta.blue { background: var(--accent-soft); color: var(--accent); border-color: #BFDBFE; }
+  .iter-step h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .iter-metric { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--ink); margin: 4px 0 6px; line-height: 1.25; }
+  .iter-step.s2 .iter-metric { color: var(--green); }
+  .iter-step.s3 .iter-metric { color: var(--accent); }
+  .iter-step.s4 .iter-metric { color: var(--purple); }
+  .iter-bar-track { height: 7px; border-radius: 4px; background: #E6E2D8; overflow: hidden; margin: 6px 0 8px; }
+  .iter-bar-fill { height: 100%; border-radius: 4px; }
+  .iter-note { margin: 0; font-size: 12px; color: var(--ink-2); font-family: var(--mono); }
+  .spec-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12.5px; }
+  .spec-list li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding: 4px 0; border-bottom: 1px dashed var(--border);
+  }
+  .spec-list li:last-child { border-bottom: none; }
+  .spec-list .k { color: var(--ink-3); }
+  .spec-list .v { font-family: var(--mono); font-weight: 700; color: var(--ink); text-align: right; }
+  .iter-arrow {
+    position: absolute; right: -12px; top: 44%; z-index: 2;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--ink-2);
+  }
   .box-item { border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; background: var(--bg); }
   .box-item h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
   .box-item p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
@@ -253,13 +297,15 @@
 
   @media (max-width: 1100px) {
     .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .iter-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .iter-arrow { display: none; }
   }
   @media (max-width: 760px) {
     .container { padding: 12px 12px 48px; }
     header.hero, section.card { padding: 16px 14px; }
     h1 { font-size: 19px; }
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-3, .grid-2, .canvas-stage.split, .lightbox-stage.split { grid-template-columns: 1fr; }
+    .iter-flow, .grid-3, .grid-2, .canvas-stage.split, .lightbox-stage.split { grid-template-columns: 1fr; }
     .kpi-value { font-size: 17px; }
     .seg-tab { padding: 6px 8px; font-size: 12px; min-height: 34px; }
   }
@@ -310,10 +356,10 @@
   <header class="hero">
     <div class="hero-top">
       <div>
-        <div class="kicker">MATRIXGO CV PRELABEL · FINAL DELIVERY REPORT · ZERO-LEAKAGE BLIND BENCHMARK</div>
-        <h1>A16685（HX-2D行人方向）最终预标注交付可视化报告</h1>
+        <div class="kicker">A16685 · 独立盲测 108 图 / 139 人 · ZERO-LEAKAGE</div>
+        <h1>A16685（HX-2D行人方向）预标注实测报告</h1>
         <p class="subtitle">
-          基于四维严格隔离的 108 张独立盲测真实样本（139 个行人真值），直接呈现<strong>性价比最优最终交付方案</strong>：微调 <strong>YOLO11m@1280 行人检测框（F1 85.61%，已通过 80% 生产门禁）</strong>，搭配三档按需朝向交付配置——<strong>推荐灰区混合省钱档（55.74% / 四斜向 50.0% / $0.67/千图）</strong>、<strong>商业高精度档（Gemini 3.8 Flash 59.02% / ±45° 88.52% / $2.69/千图）</strong>与<strong>纯开源 $0 档（R4 圆环头 53.28% / 四斜向 53.85%）</strong>。
+          盲测 108 图 · 框 F1 <strong>85.61%</strong>（YOLO11m，过 80% 线）· 灰区混合朝向 <strong>55.74%</strong>（$0.67/千图）· 全量 <strong>59.02%</strong>（$2.69/千图）· 纯开源 <strong>53.28%</strong>（$0）
         </p>
       </div>
       <div class="badges" id="heroBadges"></div>
@@ -326,8 +372,8 @@
   <!-- Section 1: Interactive HD Visual Workbench -->
   <section class="card" id="workbench">
     <div class="sec-head">
-      <h2>一、交互式最终预标注输出对照台（14 张高清盲测真图 · 支持 1×–6× 同步缩放与全屏放大）</h2>
-      <span class="sec-note">叠加模式下：亮绿外扩虚线框 + 底部 <code>GT:朝向</code> 为真值，蓝实线框 + 顶部 <code>预标:朝向</code> 为预测，双层零遮挡</span>
+      <h2>一、最终预标输出对照台（14 张高清盲测真图 · 1×–6× 同步缩放）</h2>
+      <span class="sec-note">叠加：亮绿外扩虚线 + 底标 <code>GT:朝向</code> / 蓝实线 + 顶标 <code>预标:朝向</code></span>
     </div>
 
     <div class="wb-controls">
@@ -405,14 +451,82 @@
     <div class="filter-bar" id="headingFilters"></div>
   </section>
 
-  <!-- Section 2: Final Delivery Tiers + Charts -->
-  <section class="card">
+  <!-- Section 2: Final Delivery Iteration Path & Quantitative Lift -->
+  <section class="card" id="iterationPath">
     <div class="sec-head">
-      <h2>二、最终预标注交付档位指标与成本-精度 Pareto 前沿（108 张独立盲测）</h2>
-      <span class="sec-note">全部提示词、阈值与灰区门控均冻结于 val 验证集，blind_test 单次出分 · 10,000 次配对 Bootstrap 95% CI</span>
+      <h2>二、迭代路径与实测增益（108 张盲测同尺子）</h2>
+      <span class="sec-note">参数全冻结于 val 验证集 · blind_test 单次出分</span>
     </div>
 
-    <div class="callout info" id="execSummaryBanner"></div>
+    <div class="iter-flow">
+      <div class="iter-step s1">
+        <div>
+          <div class="iter-step-head">
+            <span class="iter-tag">STAGE 1 · 冷启动</span>
+            <span class="iter-delta blue">$0 · 85.9ms</span>
+          </div>
+          <h3>YOLO26l 零样本检测</h3>
+          <div class="iter-metric">框 F1 74.92%</div>
+          <div class="iter-bar-track"><div class="iter-bar-fill" style="width:74.92%;background:#64748B;"></div></div>
+          <p class="iter-note">0 训练 · R 87.1% · FP 63</p>
+        </div>
+        <div class="iter-arrow" aria-hidden="true">→</div>
+      </div>
+
+      <div class="iter-step s2">
+        <div>
+          <div class="iter-step-head">
+            <span class="iter-tag">STAGE 2 · 框微调</span>
+            <span class="iter-delta">Δ 框 +10.69 pp</span>
+          </div>
+          <h3>YOLO11m@1280 微调</h3>
+          <div class="iter-metric">框 F1 85.61%</div>
+          <div class="iter-bar-track"><div class="iter-bar-fill" style="width:85.61%;background:#16A34A;"></div></div>
+          <p class="iter-note">FP 63→24 (-62%) · 过 80% 线</p>
+        </div>
+        <div class="iter-arrow" aria-hidden="true">→</div>
+      </div>
+
+      <div class="iter-step s3">
+        <div>
+          <div class="iter-step-head">
+            <span class="iter-tag">STAGE 3 · 本地朝向</span>
+            <span class="iter-delta blue">$0 · 斜向 53.9%</span>
+          </div>
+          <h3>R4 双尺度圆环头</h3>
+          <div class="iter-metric">朝向 53.28%</div>
+          <div class="iter-bar-track"><div class="iter-bar-fill" style="width:53.28%;background:#0284C7;"></div></div>
+          <p class="iter-note">±45° 86.9% · 镜像 99.3%</p>
+        </div>
+        <div class="iter-arrow" aria-hidden="true">→</div>
+      </div>
+
+      <div class="iter-step s4">
+        <div>
+          <div class="iter-step-head">
+            <span class="iter-tag">STAGE 4 · 灰区路由</span>
+            <span class="iter-delta purple">Δ 朝向 +2.5~5.7 pp</span>
+          </div>
+          <h3>3.8 Flash 混合 / 全量</h3>
+          <div class="iter-metric">55.74% / 59.02%</div>
+          <div class="iter-bar-track"><div class="iter-bar-fill" style="width:59.02%;background:#6D28D9;"></div></div>
+          <p class="iter-note">21%路由 $0.67(斜50%) · 全量 ±45° 88.5%</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">四阶段实测指标变化（框 F1 柱状 + 精确朝向 / ±45° 容差折线）</div>
+      <div id="chartIteration"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: Final Delivery Tiers + Charts -->
+  <section class="card">
+    <div class="sec-head">
+      <h2>三、交付档位指标与成本-精度 Pareto 曲线</h2>
+      <span class="sec-note">10,000 次配对 Bootstrap 95% CI · 促销/标准双口径</span>
+    </div>
 
     <div class="table-wrap" style="margin-bottom:18px;">
       <table id="stageTable"></table>
@@ -420,30 +534,30 @@
 
     <div class="grid-2">
       <div class="chart-box">
-        <div class="chart-title">最终交付四档核心指标对比（框 F1 / 9选1精确朝向 / 四斜向 / ±45°容差）</div>
+        <div class="chart-title">四档核心指标对比（框 F1 / 精确朝向 / 四斜向 / ±45°）</div>
         <div id="chartProgression"></div>
       </div>
       <div class="chart-box">
-        <div class="chart-title">灰区路由 Pareto 成本-精度曲线（盲测实测 USD/千图）</div>
+        <div class="chart-title">灰区路由 Pareto 成本-精度曲线（USD / 千图）</div>
         <div id="chartPareto"></div>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Per-Heading Slices + Mirror Stability -->
+  <!-- Section 4: Per-Heading Slices + Mirror Stability -->
   <section class="card">
     <div class="sec-head">
-      <h2>三、九朝向与目标尺度切片表现及水平镜像稳定性检验</h2>
-      <span class="sec-note">清晰呈现四正向、四斜向及远近尺度的真实表现边界与扰动自检结果</span>
+      <h2>四、九朝向切片、目标尺度与镜像稳定性</h2>
+      <span class="sec-note">108 图盲测切片 + val 水平镜像对称检验</span>
     </div>
 
     <div class="grid-2" style="margin-bottom:16px;">
       <div class="chart-box">
-        <div class="chart-title">八方向切片对比（纯开源 $0 档 R4 vs 灰区省钱档 21% vs 商业高精度档 3.8 Flash）</div>
+        <div class="chart-title">八方向精确准确率对比（R4 $0 vs 灰区 21% vs 3.8 Flash）</div>
         <div id="chartSlices"></div>
       </div>
       <div class="chart-box">
-        <div class="chart-title">水平镜像等价稳定性检验（val 验证集 · 左右/左前↔右前/左后↔右后严格互换）</div>
+        <div class="chart-title">水平镜像对称检验（val · 左↔右 / 左前↔右前 / 左后↔右后）</div>
         <div id="mirrorPanel"></div>
       </div>
     </div>
@@ -453,48 +567,66 @@
     </div>
   </section>
 
-  <!-- Section 4: 1:1 Native Packaging + Private Archive + Sandbox -->
+  <!-- Section 5: 1:1 Native Packaging + Private Archive + Sandbox -->
   <section class="card">
     <div class="sec-head">
-      <h2>四、1:1 MatrixGo 原生封装校验、私有仓交付清单与沙盒回读留证</h2>
-      <span class="sec-note">生产项目 A16685 全程 100% 只读 · 商业精判仅裁取去敏局部行人框，零泄漏闭环</span>
+      <h2>五、原生封装校验与交付清单</h2>
+      <span class="sec-note">生产项目 A16685 全程只读 · 0 外发原图</span>
     </div>
 
     <div class="callout" id="nativeBanner"></div>
 
     <div class="grid-2" style="margin-bottom:16px;">
       <div>
-        <h3 style="margin:0 0 10px;font-size:14.5px;">最终交付本地权重归档清单</h3>
+        <h3 style="margin:0 0 10px;font-size:14.5px;">本地权重归档</h3>
         <div class="table-wrap"><table id="archiveTable"></table></div>
       </div>
       <div>
-        <h3 style="margin:0 0 10px;font-size:14.5px;">HTTP 推理服务三模式端到端实测</h3>
+        <h3 style="margin:0 0 10px;font-size:14.5px;">HTTP 推理三模式实测</h3>
         <div class="table-wrap"><table id="httpTable"></table></div>
       </div>
     </div>
 
-    <h3 style="margin:0 0 10px;font-size:14.5px;">A16932 授权沙盒回读清单（Batch 17 · 共 10 条 · 公网脱敏版）</h3>
+    <h3 style="margin:0 0 10px;font-size:14.5px;">A16932 沙盒回读清单（Batch 17 · 10 条）</h3>
     <div class="table-wrap"><table id="sandboxTable"></table></div>
   </section>
 
-  <!-- Section 5: Gate Verdict & Deployment Playbook -->
+  <!-- Section 6: Gate Verdict & Deployment Playbook -->
   <section class="card">
     <div class="sec-head">
-      <h2>五、生产门禁结论与三档选型落地建议</h2>
-      <span class="sec-note">面向 PM 的三档预算选型菜单 · 明确投产边界与人工轻复核分工</span>
+      <h2>六、三档选型速查与投产边界</h2>
+      <span class="sec-note">框检测过 80% 线直接预填 · 朝向采用「自动预填 + 快捷键轻复核」</span>
     </div>
     <div class="grid-3">
       <div class="box-item">
-        <h3>档位 A · 纯开源 $0/千图（YOLO11m + R4）</h3>
-        <p>微调 <code>YOLO11m@1280</code> 框检测 F1 <strong>85.61%</strong>（已过 80% 门禁）直接预填拉框，本地 <code>R4</code> 圆环头朝向精确 <strong>53.28%</strong>、四斜向 <strong>53.85%</strong>、±45° <strong>86.89%</strong>，单图 <strong>206.9 ms</strong>。适合<strong>零 API 预算 / 数据不出内网</strong>场景。</p>
+        <h3>档位 A · 纯开源 $0（YOLO11m + R4）</h3>
+        <ul class="spec-list">
+          <li><span class="k">框 F1 / 门禁</span><span class="v" style="color:var(--green);">85.61% · 通过</span></li>
+          <li><span class="k">9选1 精确 / 四斜向</span><span class="v">53.28% / 53.85%</span></li>
+          <li><span class="k">±45° 容差 / 镜像</span><span class="v">86.89% / 99.3%</span></li>
+          <li><span class="k">耗时 / API 费用</span><span class="v">206.9 ms · $0/千图</span></li>
+          <li><span class="k">适用场景</span><span class="v">零预算 / 数据不出内网</span></li>
+        </ul>
       </div>
       <div class="box-item" style="border-color:var(--purple);background:#FAF8FF;">
-        <h3>档位 B · 灰区混合省钱档（推荐综合 ROI 甜点）</h3>
-        <p><code>R4</code> 高置信直出（$0），仅将 <code>conf &lt; 0.35</code> 灰区 <strong>21.2%</strong> 行人路由至 <code>Gemini 3.8 Flash</code>：精确朝向 <strong>55.74%</strong>、<strong>四斜向稳守 50.00%</strong>、±45° <strong>87.70%</strong>，成本仅 <strong>$0.67/千图</strong>（标准 $1.33），较全量省费 <strong>75.2%</strong>；需更高正向精度可选平衡档（58.20%，$1.95/千图）。</p>
+        <h3>档位 B · 灰区混合省钱（推荐）</h3>
+        <ul class="spec-list">
+          <li><span class="k">VLM 路由占比</span><span class="v" style="color:var(--purple);">21.2% (conf&lt;0.35)</span></li>
+          <li><span class="k">9选1 精确 / 四斜向</span><span class="v" style="color:var(--purple);">55.74% / 50.00%</span></li>
+          <li><span class="k">±45° 容差</span><span class="v">87.70%</span></li>
+          <li><span class="k">费用（促销/标准）</span><span class="v">$0.67 / $1.33 千图</span></li>
+          <li><span class="k">适用场景</span><span class="v">省费 75% · 平衡斜向精度</span></li>
+        </ul>
       </div>
       <div class="box-item" style="border-color:var(--accent);background:#FAFCFF;">
-        <h3>档位 C · 商业高精度档（59.02%）与交付边界</h3>
-        <p><code>YOLO11m@1280</code> 框 + 100% <code>Gemini 3.8 Flash</code> 双视角精确朝向 <strong>59.02%</strong>（四正向 <strong>70.83%</strong>；±45° <strong>88.52%</strong>），费用 <strong>$2.69/千图</strong>（标准 $5.38）。诚实边界：框检测已过线可直出，9 选 1 朝向受 45° 正斜人工边界约束仍建议「自动出框 + 快捷键轻复核」。</p>
+        <h3>档位 C · 商业全量（3.8 Flash）</h3>
+        <ul class="spec-list">
+          <li><span class="k">VLM 路由占比</span><span class="v" style="color:var(--accent);">100% 双视角裁图</span></li>
+          <li><span class="k">9选1 精确 / 四正向</span><span class="v" style="color:var(--accent);">59.02% / 70.83%</span></li>
+          <li><span class="k">±45° 容差</span><span class="v">88.52% (108/122)</span></li>
+          <li><span class="k">费用（促销/标准）</span><span class="v">$2.69 / $5.38 千图</span></li>
+          <li><span class="k">适用场景</span><span class="v">追求最高正向命中率</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -978,6 +1110,73 @@ function bindInteractiveCanvas(canvasId) {
 }
 
 function renderSVGCharts() {
+  // Chart 0: 4-Stage Engineering Iteration Lift Combo Chart (Box F1 Bars + Exact/Near Heading Lines + Δ Badges)
+  const iterSteps = [
+    { name: 'Stage 1 · 冷启动', sub: 'YOLO26l 零样本 ($0)', f1: 0.7492, exact: null, near: null, delta: '基座 74.92%', dColor: '#475569' },
+    { name: 'Stage 2 · 领域微调', sub: 'YOLO11m@1280 ($0)', f1: 0.8561, exact: null, near: null, delta: '框 +10.69 pp (过线)', dColor: '#15803D' },
+    { name: 'Stage 3 · 圆环朝向', sub: 'R4 双尺度 ($0)', f1: 0.8561, exact: 0.5328, near: 0.8689, delta: '精确 53.3% / 斜 53.9%', dColor: '#0284C7' },
+    { name: 'Stage 4A · 灰区省钱', sub: '21.2% 3.8 Flash ($0.67)', f1: 0.8561, exact: 0.5574, near: 0.8770, delta: '朝向 +2.46 pp · 省75%', dColor: '#6D28D9' },
+    { name: 'Stage 4B · 高精全量', sub: '100% 3.8 Flash ($2.69)', f1: 0.8561, exact: 0.5902, near: 0.8852, delta: '朝向 +5.74 pp · 新高', dColor: '#1E40AF' },
+  ];
+  const IW = 1120, IH = 290, iPadL = 52, iPadR = 26, iPadT = 40, iPadB = 56;
+  const iPlotW = IW - iPadL - iPadR, iPlotH = IH - iPadT - iPadB;
+  const mapIY = (v) => iPadT + iPlotH * (1 - v);
+  let isvg = `<svg class="chart" viewBox="0 0 ${IW} ${IH}">`;
+  // Legend
+  isvg += `<rect x="${iPadL}" y="10" width="12" height="12" rx="2" fill="#BFDBFE" stroke="#2563EB" stroke-width="1" /><text x="${iPadL + 17}" y="20" font-size="11.5" fill="#1C1B18" font-weight="600">行人框检测 F1 (柱状)</text>`;
+  isvg += `<circle cx="${iPadL + 184}" cy="16" r="5" fill="#6D28D9" /><line x1="${iPadL + 170}" y1="16" x2="${iPadL + 198}" y2="16" stroke="#6D28D9" stroke-width="2.6" /><text x="${iPadL + 205}" y="20" font-size="11.5" fill="#1C1B18" font-weight="600">9 选 1 精确朝向准确率 (折线)</text>`;
+  isvg += `<circle cx="${iPadL + 412}" cy="16" r="5" fill="#D97706" /><line x1="${iPadL + 398}" y1="16" x2="${iPadL + 426}" y2="16" stroke="#D97706" stroke-width="2.4" stroke-dasharray="5,3" /><text x="${iPadL + 433}" y="20" font-size="11.5" fill="#1C1B18" font-weight="600">±45° 朝向容差准确率 (虚折线)</text>`;
+
+  for (const g of [0, 0.25, 0.5, 0.75, 0.8, 1.0]) {
+    const y = mapIY(g);
+    const isGate = g === 0.8;
+    isvg += `<line x1="${iPadL}" y1="${y}" x2="${IW - iPadR}" y2="${y}" stroke="${isGate ? '#15803D' : '#E6E2D8'}" stroke-width="${isGate ? 1.6 : 1}" stroke-dasharray="${g === 0 ? '' : (isGate ? '6,4' : '3,3')}" />`;
+    if (!isGate) isvg += `<text x="${iPadL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#78716C">${Math.round(g * 100)}%</text>`;
+    else isvg += `<text x="${iPadL + 6}" y="${y - 6}" text-anchor="start" font-size="11" fill="#15803D" font-weight="700">80% 框检测门禁线</text>`;
+  }
+
+  const stepW = iPlotW / iterSteps.length;
+  const barW = 72;
+  const exactPts = [], nearPts = [];
+  iterSteps.forEach((st, idx) => {
+    const cx = iPadL + idx * stepW + stepW / 2;
+    const bh = st.f1 * iPlotH;
+    const by = mapIY(st.f1);
+    const barFill = idx === 0 ? '#E2E8F0' : '#DBEAFE';
+    const barStroke = idx === 0 ? '#64748B' : '#2563EB';
+    isvg += `<rect x="${cx - barW / 2}" y="${by}" width="${barW}" height="${bh}" rx="4" fill="${barFill}" stroke="${barStroke}" stroke-width="1.6" />`;
+    isvg += `<text x="${cx}" y="${by + 18}" text-anchor="middle" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700" fill="${idx === 0 ? '#334155' : '#1E3A8A'}">框 ${(st.f1 * 100).toFixed(2)}%</text>`;
+    // Delta pill cleanly placed above bar/points
+    const pillY = idx <= 1 ? by - 26 : mapIY(st.near) - 36;
+    isvg += `<rect x="${cx - 68}" y="${pillY}" width="136" height="19" rx="4" fill="#FFFFFF" stroke="${st.dColor}" stroke-width="1.2" />`;
+    isvg += `<text x="${cx}" y="${pillY + 13}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${st.dColor}">${st.delta}</text>`;
+    // X-axis stage labels
+    isvg += `<text x="${cx}" y="${IH - 32}" text-anchor="middle" font-size="12" font-weight="700" fill="#1C1B18">${st.name}</text>`;
+    isvg += `<text x="${cx}" y="${IH - 14}" text-anchor="middle" font-size="10.5" fill="#57534E">${st.sub}</text>`;
+    if (st.exact !== null) exactPts.push({ cx, y: mapIY(st.exact), v: st.exact });
+    if (st.near !== null) nearPts.push({ cx, y: mapIY(st.near), v: st.near });
+  });
+
+  if (nearPts.length > 1) {
+    const nd = nearPts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.cx.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    isvg += `<path d="${nd}" fill="none" stroke="#D97706" stroke-width="2.6" stroke-dasharray="6,4" />`;
+    nearPts.forEach(p => {
+      isvg += `<circle cx="${p.cx}" cy="${p.y}" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.8" />`;
+      isvg += `<text x="${p.cx}" y="${p.y - 9}" text-anchor="middle" font-size="10.5" font-family="ui-monospace,monospace" font-weight="700" fill="#B45309">±45° ${(p.v * 100).toFixed(1)}%</text>`;
+    });
+  }
+  if (exactPts.length > 1) {
+    const ed = exactPts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.cx.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    isvg += `<path d="${ed}" fill="none" stroke="#6D28D9" stroke-width="3" />`;
+    exactPts.forEach(p => {
+      isvg += `<circle cx="${p.cx}" cy="${p.y}" r="6" fill="#6D28D9" stroke="#FFFFFF" stroke-width="2" />`;
+      isvg += `<rect x="${p.cx - 26}" y="${p.y + 9}" width="52" height="17" rx="3" fill="#6D28D9" />`;
+      isvg += `<text x="${p.cx}" y="${p.y + 21}" text-anchor="middle" font-size="10.5" font-family="ui-monospace,monospace" font-weight="700" fill="#FFFFFF">${(p.v * 100).toFixed(2)}%</text>`;
+    });
+  }
+  isvg += `</svg>`;
+  document.getElementById('chartIteration').innerHTML = isvg;
+
   // Chart 1: 4 Final Delivery Tiers
   const labels = ['纯开源 $0 (R4)', '灰区省钱 21%', '灰区平衡 70%', '商业全量 3.8 Flash'];
   const items = REPORT_DATA.tiers;
@@ -1151,12 +1350,6 @@ function initPage() {
     </div>
   `;
 
-  document.getElementById('execSummaryBanner').innerHTML = `
-    <strong>最终交付选型结论（性价比最优原则）：</strong>
-    ① <strong>行人检测框</strong>选用微调 <code>YOLO11m@1280</code>（盲测 F1 <strong>85.61%</strong>，Precision 83.56% / Recall 87.77%，已过 80% 生产门禁）。
-    ② <strong>9 选 1 朝向属性</strong>按预算三档直出：零预算内网选<strong>纯开源 R4（53.28% / 四斜向 53.85% / $0）</strong>，综合性价比首选<strong>灰区混合省钱档（55.74% / 四斜向 50.00% / 仅 $0.67/千图）</strong>，追求最高精确率选<strong>商业全量 Gemini 3.8 Flash（59.02% / 四正向 70.83% / ±45° 88.52% / $2.69/千图）</strong>。
-  `;
-
   const sel = document.getElementById('sampleSelect');
   REPORT_DATA.samples.forEach((s, i) => {
     const opt = document.createElement('option');
@@ -1245,24 +1438,21 @@ function initPage() {
   stHtml += `</tbody>`;
   document.getElementById('stageTable').innerHTML = stHtml;
 
-  // Mirror Stability Panel
+  // Mirror Stability Panel (compact data-first)
   const r4m = mir.r4_local_all_val;
   const gm = mir.gemini38_pure_val_stratified;
   const fm = mir.circular_fusion_val_stratified;
   document.getElementById('mirrorPanel').innerHTML = `
-    <p style="margin:0 0 10px;font-size:12.5px;color:var(--ink-2);">
-      对验证集图片与行人框做<strong>水平镜像翻转</strong>后重推理，并经严格反向映射（<code>left↔right</code>、<code>front_left↔front_right</code>、<code>back_left↔back_right</code>）检验空间对称稳定性：
-    </p>
     <table style="margin-bottom:10px;">
-      <thead><tr><th>方案</th><th class="num">检验样本</th><th class="num">精确镜像一致率</th><th class="num">±45°一致率</th><th class="num">翻转精度差</th></tr></thead>
+      <thead><tr><th>方案</th><th class="num">样本</th><th class="num">精确一致</th><th class="num">±45°一致</th><th class="num">翻转差</th></tr></thead>
       <tbody>
-        <tr><td><strong>纯开源 R4 圆环头 ($0)</strong></td><td class="num">${r4m.n} 全量</td><td class="num" style="color:var(--green);font-weight:700;">${pct(r4m.exact_equivariance, 1)}</td><td class="num">100.0%</td><td class="num">0.0 pp</td></tr>
-        <tr><td><strong>商业 Gemini 3.8 Flash</strong></td><td class="num">${gm.n} 分层</td><td class="num">${pct(gm.exact_equivariance, 1)}</td><td class="num">${pct(gm.near_45_equivariance, 1)}</td><td class="num">${gm.acc_delta_pp > 0 ? '+' : ''}${gm.acc_delta_pp.toFixed(1)} pp</td></tr>
-        <tr class="row-roi"><td><strong>R4 + 3.8 Flash 混合融合</strong></td><td class="num">${fm.n} 分层</td><td class="num" style="color:var(--purple);font-weight:700;">${pct(fm.exact_equivariance, 1)}</td><td class="num" style="color:var(--purple);font-weight:700;">${pct(fm.near_45_equivariance, 1)}</td><td class="num">${fm.acc_delta_pp > 0 ? '+' : ''}${fm.acc_delta_pp.toFixed(1)} pp</td></tr>
+        <tr><td><strong>R4 圆环头 ($0)</strong></td><td class="num">${r4m.n}</td><td class="num" style="color:var(--green);font-weight:700;">${pct(r4m.exact_equivariance, 1)}</td><td class="num">100.0%</td><td class="num">0.0 pp</td></tr>
+        <tr><td><strong>3.8 Flash 纯VLM</strong></td><td class="num">${gm.n}</td><td class="num">${pct(gm.exact_equivariance, 1)}</td><td class="num">${pct(gm.near_45_equivariance, 1)}</td><td class="num">${gm.acc_delta_pp > 0 ? '+' : ''}${gm.acc_delta_pp.toFixed(1)} pp</td></tr>
+        <tr class="row-roi"><td><strong>R4 + 3.8 融合</strong></td><td class="num">${fm.n}</td><td class="num" style="color:var(--purple);font-weight:700;">${pct(fm.exact_equivariance, 1)}</td><td class="num" style="color:var(--purple);font-weight:700;">${pct(fm.near_45_equivariance, 1)}</td><td class="num">${fm.acc_delta_pp > 0 ? '+' : ''}${fm.acc_delta_pp.toFixed(1)} pp</td></tr>
       </tbody>
     </table>
-    <div style="font-size:12px;color:var(--ink-2);background:var(--surface-2);padding:8px 10px;border-radius:5px;">
-      <strong>稳定性结论：</strong>本地 R4 内置镜像平均，对称一致率达 <strong>99.3%</strong>；商业 VLM 在正/斜 45° 交界处有轻微抖动（±45° 稳达 87.5%），叠加 R4 圆环融合后提升至 <strong>79.2% 精确 / 89.6% ±45°</strong>。
+    <div style="font-size:12px;color:var(--ink-2);background:var(--surface-2);padding:7px 10px;border-radius:5px;font-family:var(--mono);">
+      R4 镜像一致 99.3% · 融合后 79.2%（±45° 89.6%）
     </div>
   `;
 
@@ -1302,7 +1492,7 @@ function initPage() {
   // Native Packaging + Archive + HTTP + Sandbox
   const ar = REPORT_DATA.archive;
   document.getElementById('nativeBanner').innerHTML =
-    `<strong>1:1 MatrixGo 原生封装与私有仓闭环校验通过：</strong>对照 A16685 线上真实样本的 <strong>${ar.native_ref_paths} 条平台路径</strong> 与冻结原生导出结构的 <strong>${ar.native_checked_paths} 条字段路径</strong>，全部 ${ar.native_blind_images} 张盲测图（${ar.native_blind_boxes} 个实例）<strong>缺失路径 = ${ar.native_missing_paths}</strong>；私有模型仓 <code>${ar.repo}</code> 回读 <code>${ar.visibility}</code>，SHA-256 三端 100% 一致。`;
+    `<strong>原生校验通过：</strong>平台路径 <strong>${ar.native_checked_paths}/${ar.native_ref_paths}</strong>（缺失 <strong>${ar.native_missing_paths}</strong>）· 盲测 ${ar.native_blind_images} 图 / ${ar.native_blind_boxes} 实例 · 私有仓 <code>${ar.repo}</code> SHA-256 一致。`;
 
   let arHtml = `<thead><tr><th>归档权重</th><th>模型职责</th><th class="num">SHA-256 前 12 位</th><th>状态</th></tr></thead><tbody>`;
   for (const f of ar.files) {

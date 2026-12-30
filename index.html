@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>MatrixGo CV 预标注可视化评估报告合集 · A16685 &amp; A16609</title>
+<title>MatrixGo 多模态预标注可视化评估报告合集 · A16685 / A16609 / A16649 (3D LiDAR)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231E40AF%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27sans-serif%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EM%3C/text%3E%3C/svg%3E" />
 <style>
   :root {
@@ -195,14 +195,15 @@
 <body>
 <div class="container">
   <header class="hero">
-    <div class="kicker">MATRIXGO CV PRELABEL SHOWCASE · PUBLIC SANITIZED EDITION</div>
-    <h1>MatrixGo 计算机视觉预标注可视化评估报告合集</h1>
+    <div class="kicker">MATRIXGO MULTIMODAL PRELABEL SHOWCASE · 2D CV + 3D LIDAR · PUBLIC SANITIZED</div>
+    <h1>MatrixGo 多模态预标注可视化评估报告合集（2D CV + 3D 点云）</h1>
     <p class="subtitle">
-      收录真实业务数据集的公开脱敏可视化报告：包括<strong>独立盲测通过 80% 生产门禁的高分标杆（A16685）</strong>、<strong>2026 新一代 SOTA 开源+商业付费 ROI 横评升级版（A16609 v2）</strong>，以及 <strong>2024 旧代零样本诊断留档（A16609 v1）</strong>。
+      收录真实业务数据集的公开脱敏可视化报告：包括<strong>独立盲测通过 80% 生产门禁的高分标杆（A16685）</strong>、<strong>2026 新一代 SOTA 开源+商业付费 ROI 横评升级版（A16609 v2）</strong>、<strong>新增 3D 点云 LiDAR + 7 路环视相机融合预标注试标报告（A16649）</strong>，以及 <strong>2024 旧代零样本诊断留档（A16609 v1）</strong>。
     </p>
     <div class="badges">
       <span class="badge badge-green">A16685 · 2026 升级版：框 85.61% · 朝向 59.02% / 混合 $0.67 千图</span>
       <span class="badge badge-blue">A16609 v2 · 2026 混合 SOTA 41.39%（纯开源 $0 达 36.34%）</span>
+      <span class="badge badge-blue">A16649 · 3D 点云 LiDAR：动态 3D@0.5 跃升 3.71× · 矿卡 BEV@0.5 41.67%</span>
       <span class="badge badge-amber">A16609 v1 旧版留档 6.64% → 30.58%</span>
       <span class="badge badge-gray">全高清离线内嵌 · 0 外链 · 0 凭据 · 0 PII</span>
     </div>
@@ -355,6 +356,55 @@
         <span class="file-meta">a16609.html · 3.02 MB HD</span>
       </div>
     </article>
+
+    <!-- Card 4: A16649 (3D LiDAR + 7-Cam Fusion) -->
+    <article class="case-card" style="border-top:4px solid #0D9488;">
+      <div>
+        <div class="card-kicker">3D LIDAR MODAL EXPANSION · 激光雷达 + 7 路环视相机融合试标</div>
+        <h2 class="card-title">A16649 · 露天矿区 3D 点云 LiDAR 融合拉框预标注</h2>
+        <p class="card-desc">
+          跨 5 批次 8 条真实已验收 3D 帧（456,442 激光雷达点 + 56 张 1920×1080 标定相机图 + 147 个 3D 真值框），实测纯点云几何（L1）与 2026 YOLO26l-seg 视锥融合（L2）及 3 轮代码即模型 Keep/Revert 迭代。
+        </p>
+        <div class="badges" style="margin:0 0 14px;">
+          <span class="badge badge-amber">80% 门禁：未过线（推荐 L4 3D 微调）</span>
+          <span class="badge badge-green">1:1 原生 3D 校验 191/191</span>
+          <span class="badge badge-blue">匹配 mBEV 78.6% / m3D 68.0%</span>
+        </div>
+
+        <div class="mini-kpis">
+          <div class="mini-kpi">
+            <div class="lbl">动态核心 3D@0.5 · 基座 → 终版</div>
+            <div class="val good">8.33% → 30.87%</div>
+            <div class="sub">跃升 3.71× · 3D@0.25 44.30% · 类无关 52.35%</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="lbl">主力矿卡 BEV@0.5 · 匹配精度</div>
+            <div class="val accent">41.67% · 0.61m</div>
+            <div class="sub">匹配 mBEV 78.6% · 航向误差 3.0° · 召回 48.1%</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="lbl">全量 12 类 BEV@0.5 · 协议校验</div>
+            <div class="val">22.52% · 191/191</div>
+            <div class="sub">点数核验 147/147 (0误差) · 49% 为静态挡墙/噪点</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="lbl">速度与成本 · 7 相机 + 点云</div>
+            <div class="val">898 ms · $0</div>
+            <div class="sub">全本地 MPS · L1 纯几何仅 52 ms · $0/千帧</div>
+          </div>
+        </div>
+
+        <ul class="highlights">
+          <li><strong>三联动交互式 3D 工作台</strong>：内嵌 8 帧量化 3D 点云 + 16 张真实标定相机图，支持 BEV 鸟瞰缩放、纯 Canvas 3D 透视自由旋转与相机 8 顶点实时投影。</li>
+          <li><strong>清晰 L4 破局路径</strong>：A16649 已沉淀 3,211 条已验收 3D 记录，推荐启动 BEVFusion / OpenPCDet + PTv3 定向微调冲刺 80%+ 生产门禁。</li>
+        </ul>
+      </div>
+
+      <div class="cta-row">
+        <a class="cta-btn primary" style="background:#0F766E;" href="./lidar_a16649.html">打开 A16649 3D 点云交互报告 →</a>
+        <span class="file-meta">lidar_a16649.html · 1.57 MB 3D</span>
+      </div>
+    </article>
   </main>
 
   <section class="card">
@@ -411,6 +461,18 @@
             <td class="num">$0 / 千帧</td>
             <td><span class="badge badge-amber">旧版留档对照</span></td>
             <td><a href="./a16609.html" style="color:var(--ink-2);font-weight:600;text-decoration:none;">查看旧版 →</a></td>
+          </tr>
+          <tr style="background:#F0FDFA;">
+            <td><strong>A16649 (3D LiDAR)</strong></td>
+            <td>3D 点云 + 7 路相机融合 12 类拉框</td>
+            <td>L1 几何 vs 2026 YOLO26 视锥 + 代码迭代</td>
+            <td class="num">8 帧 / 45.6万点 / 147 GT</td>
+            <td class="num">全量 14.81% / 3D 8.33%</td>
+            <td class="num"><strong style="color:#0F766E;">全量 22.52% / 矿卡 41.67%</strong></td>
+            <td class="num">898 ms (L1 52 ms)</td>
+            <td class="num">$0 / 千帧</td>
+            <td><span class="badge badge-amber">未过线（推荐 BEVFusion/PTv3 微调）</span></td>
+            <td><a href="./lidar_a16649.html" style="color:#0F766E;font-weight:700;text-decoration:none;">查看 3D 报告 →</a></td>
           </tr>
         </tbody>
       </table>
